@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights | Premium Cake Shop</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- EMBEDDED STYLES (CSS) -->
+    <style>
+        /*===== VARIABLES CSS =====*/
+        :root {
+            --header-height: 4.5rem;
+            
+            /* Colors */
+            --first-color: #e5989b;
+            --first-color-alt: #b5828c;
+            --title-color: #6d6875;
+            --text-color-dark: #4a4e69;
+            --body-color: #fffafb;
+            --container-color: #ffffff;
+            
+            /* Font and typography */
+            --body-font: 'Poppins', sans-serif;
+            --title-font: 'Playfair Display', serif;
+            --biggest-font-size: 2.5rem;
+            --h1-font-size: 1.75rem;
+            --h2-font-size: 1.25rem;
+            --normal-font-size: .938rem;
+            --small-font-size: .813rem;
+            
+            /* Font weight */
+            --font-medium: 500;
+            --font-semi-bold: 600;
+            
+            /* Z-index */
+            --z-fixed: 100;
+        }
+
+        @media screen and (min-width: 968px) {
+            :root {
+                --biggest-font-size: 4rem;
+                --h1-font-size: 2.25rem;
+                --h2-font-size: 1.75rem;
+                --normal-font-size: 1rem;
+                --small-font-size: .875rem;
+            }
+        }
+
+        /*===== BASE =====*/
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+            background-color: var(--body-color);
+            color: var(--text-color-dark);
+        }
+
+        h1, h2, h3 {
+            color: var(--title-color);
+            font-weight: var(--font-semi-bold);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: .5rem;
+        }
+
+        /*===== REUSABLE LAYOUT CLASSES =====*/
+        .container {
+            max-width: 1024px;
+            margin-left: 1.5rem;
+            margin-right: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .section {
+            padding: 6.5rem 0 2rem;
+        }
+
+        .section__title {
+            font-family: var(--title-font);
+            font-size: var(--h1-font-size);
+            margin-bottom: 1.5rem;
+        }
+
+        .section__title-center {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section__subtitle {
+            display: block;
+            color: var(--first-color-alt);
+            font-weight: var(--font-medium);
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        /*===== HEADER & NAV =====*/
+        .header {
+            width: 100%;
+            background-color: transparent;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: var(--z-fixed);
+            transition: background .4s;
+        }
+
+        .nav {
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav__logo {
+            color: var(--title-color);
+            font-weight: var(--font-semi-bold);
+            display: flex;
+            align-items: center;
+            column-gap: .5rem;
+        }
+
+        .nav__logo i {
+            color: var(--first-color);
+            font-size: 1.25rem;
+        }
+
+        @media screen and (max-width: 767px) {
+            .nav__menu {
+                position: fixed;
+                background-color: var(--body-color);
+                top: -100%;
+                left: 0;
+                width: 100%;
+                box-shadow: 0 4px 20px rgba(0,0,0,.05);
+                padding: 4rem 0 3rem;
+                transition: .4s;
+                border-radius: 0 0 1.5rem 1.5rem;
+            }
+        }
+
+        .nav__list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            row-gap: 2rem;
+        }
+
+        .nav__link {
+            color: var(--text-color-dark);
+            font-weight: var(--font-medium);
+            transition: .3s;
+        }
+
+        .nav__link:hover {
+            color: var(--first-color);
+        }
+
+        .nav__close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav__buttons {
+            display: flex;
+            align-items: center;
+            column-gap: 1.25rem;
+            font-size: 1.25rem;
+            color: var(--title-color);
+            cursor: pointer;
+        }
+
+        /* Show Menu JS Class */
+        .show-menu {
+            top: 0 !important;
+        }
+
+        /* Change header background on scroll */
+        .scroll-header {
+            background-color: var(--container-color);
+            box-shadow: 0 1px 4px rgba(0,0,0,.05);
+        }
+
+        /*===== HERO (HOME) =====*/
+        .home__container {
+            padding-top: 2rem;
+            row-gap: 2.5rem;
+        }
+
+        .home__title {
+            font-family: var(--title-font);
+            font-size: var(--biggest-font-size);
+            line-height: 120%;
+            margin-bottom: 1.5rem;
+        }
+
+        .home__description {
+            margin-bottom: 2.5rem;
+            line-height: 160%;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: var(--title-color);
+            color: #fff;
+            padding: 1rem 1.75rem;
+            border-radius: .5rem;
+            font-weight: var(--font-medium);
+            transition: .3s;
+        }
+
+        .button:hover {
+            background-color: var(--first-color-alt);
+        }
+
+        .home__img-wrapper img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 2rem;
+        }
+
+        /*===== ABOUT =====*/
+        .about__container {
+            row-gap: 2.5rem;
+        }
+
+        .about__img-wrapper img {
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 2rem;
+        }
+
+        .about__description {
+            margin-bottom: 2rem;
+            line-height: 160%;
+        }
+
+        .about__feature-item {
+            display: flex;
+            align-items: center;
+            column-gap: .5rem;
+            margin-bottom: .75rem;
+        }
+
+        .about__feature-item i {
+            color: var(--first-color-alt);
+        }
+
+        /*===== PRODUCTS =====*/
+        .products__container {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem 2rem;
+        }
+
+        .product__card {
+            background-color: var(--container-color);
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 24px rgba(109, 104, 117, 0.04);
+            position: relative;
+            transition: transform .4s;
+        }
+
+        .product__card:hover {
+            transform: translateY(-0.5rem);
+        }
+
+        .product__img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .product__title {
+            font-size: var(--h2-font-size);
+            margin-bottom: .5rem;
+        }
+
+        .product__price {
+            font-weight: var(--font-semi-bold);
+            color: var(--first-color-alt);
+        }
+
+        .product__button {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            background-color: var(--title-color);
+            color: #fff;
+            padding: .5rem;
+            border: none;
+            border-radius: .5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: .3s;
+        }
+
+        .product__button:hover {
+            background-color: var(--first-color);
+        }
+
+        /*===== FOOTER =====*/
+        .footer {
+            background-color: #2b2d42;
+            color: #f8f9fa;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer__container {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            row-gap: 2.5rem;
+        }
+
+        .footer__logo, .footer__title {
+            color: #fff;
+            font-size: var(--h2-font-size);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer__description, .footer__info {
+            font-size: var(--small-font-size);
+            opacity: 0.8;
+        }
+
+        .footer__socials {
+            display: flex;
+            column-gap: 1rem;
+        }
+
+        .footer__social-link {
+            color: #fff;
+            font-size: 1.25rem;
+            transition: .3s;
+        }
+
+        .footer__social-link:hover {
+            color: var(--first-color);
+        }
+
+        .footer__copy {
+            text-align: center;
+            font-size: var(--small-font-size);
+            color: #8d99ae;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+        }
+
+        /*===== MEDIA QUERIES =====*/
+        @media screen and (min-width: 768px) {
+            .container {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .nav__menu {
+                width: initial;
+            }
+            .nav__list {
+                flex-direction: row;
+                column-gap: 3rem;
+            }
+            .nav__toggle, .nav__close {
+                display: none;
+            }
+            .home__container, .about__container {
+                grid-template-columns: repeat(2, 1fr);
+                align-items: center;
+            }
+            .home__data {
+                text-align: initial;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="fa-solid fa-cake-candles"></i> SweetDelights
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#products" class="nav__link">Our Cakes</a></li>
+                </ul>
+                <div class="nav__close" id="nav-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+
+            <div class="nav__buttons">
+                <i class="fa-solid fa-bag-shopping shopping-cart"></i>
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- HERO SECTION -->
+        <section class="home section" id="home">
+            <div class="home__container container grid">
+                <div class="home__data">
+                    <h1 class="home__title">Delicious Cakes <br> Baked With Love</h1>
+                    <p class="home__description">
+                        Experience the ultimate taste of premium, freshly baked artisanal cakes crafted tailored to your celebrations.
+                    </p>
+                    <a href="#products" class="button">Explore Menu</a>
+                </div>
+                <div class="home__img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop" alt="Delicious Chocolate Cake" class="home__img">
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about section" id="about">
+            <div class="about__container container grid">
+                <div class="about__img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=600&auto=format&fit=crop" alt="Baking Process" class="about__img">
+                </div>
+                <div class="about__data">
+                    <span class="section__subtitle">Our Story</span>
+                    <h2 class="section__title">We Bake The Finest <br> Ingredients For You</h2>
+                    <p class="about__description">
+                        Since 2015, we have been perfecting our recipes to provide you with fluffier sponges, richer creams, and unforgettable flavors. Every order is prepared fresh daily.
+                    </p>
+                    <div class="about__features">
+                        <p class="about__feature-item"><i class="fa-solid fa-check"></i> 100% Organic Ingredients</p>
+                        <p class="about__feature-item"><i class="fa-solid fa-check"></i> Custom Bespoke Designs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS MENU SECTION -->
+        <section class="products section" id="products">
+            <span class="section__subtitle">Select & Enjoy</span>
+            <h2 class="section__title section__title-center">Our Signature Cakes</h2>
+
+            <div class="products__container container grid">
+                <!-- Cake 1 -->
+                <article class="product__card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=400&auto=format&fit=crop" alt="Strawberry Cake" class="product__img">
+                    <h3 class="product__title">Strawberry Glaze</h3>
+                    <span class="product__price">$24.99</span>
+                    <button class="product__button">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </article>
+
+                <!-- Cake 2 -->
+                <article class="product__card">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=400&auto=format&fit=crop" alt="Chocolate Cake" class="product__img">
+                    <h3 class="product__title">Dark Chocolate Fudge</h3>
+                    <span class="product__price">$29.99</span>
+                    <button class="product__button">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </article>
+
+                <!-- Cake 3 -->
+                <article class="product__card">
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13636?q=80&w=400&auto=format&fit=crop" alt="Red Velvet Cake" class="product__img">
+                    <h3 class="product__title">Classic Red Velvet</h3>
+                    <span class="product__price">$27.50</span>
+                    <button class="product__button">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__container container grid">
+            <div class="footer__content">
+                <a href="#" class="footer__logo">SweetDelights</a>
+                <p class="footer__description">Making your celebrations sweeter <br> one slice at a time.</p>
+            </div>
+            <div class="footer__content">
+                <h3 class="footer__title">Delivery Hours</h3>
+                <ul>
+                    <li class="footer__info">Mon - Sat: 9 AM - 8 PM</li>
+                    <li class="footer__info">Sunday: 10 AM - 5 PM</li>
+                </ul>
+            </div>
+            <div class="footer__content">
+                <h3 class="footer__title">Socials</h3>
+                <div class="footer__socials">
+                    <a href="#" class="footer__social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="footer__social-link"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="footer__social-link"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="footer__copy">&#169; 2026 SweetDelights. All rights reserved.</p>
+    </footer>
+
+    <!-- EMBEDDED INTERACTIVITY (JAVASCRIPT) -->
+    <script>
+        /*===== SHOW SIDEBAR MENU =====*/
+        const navMenu = document.getElementById('nav-menu'),
+              navToggle = document.getElementById('nav-toggle'),
+              navClose = document.getElementById('nav-close')
+
+        if(navToggle){
+            navToggle.addEventListener('click', () =>{
+                navMenu.classList.add('show-menu')
+            })
+        }
+
+        /*===== HIDE SIDEBAR MENU =====*/
+        if(navClose){
+            navClose.addEventListener('click', () =>{
+                navMenu.classList.remove('show-menu')
+            })
+        }
+
+        /*===== CHANGE NAV BACKGROUND ON SCROLL =====*/
+        const scrollHeader = () =>{
+            const header = document.getElementById('header')
+            if(window.scrollY >= 50) {
+                header.classList.add('scroll-header');
+            } else {
+                header.classList.remove('scroll-header');
+            }
+        }
+        window.addEventListener('scroll', scrollHeader)
+
+        /*===== REMOVE MENU ON MOBILE LINK CLICK =====*/
+        const navLink = document.querySelectorAll('.nav__link')
+
+        const linkAction = () =>{
+            const navMenu = document.getElementById('nav-menu')
+            navMenu.classList.remove('show-menu')
+        }
+        navLink.forEach(n => n.addEventListener('click', linkAction))
+    </script>
+</body>
+</html>
