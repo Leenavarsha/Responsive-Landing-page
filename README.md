@@ -26,9 +26,3 @@ The purpose of this project is to design a responsive landing page that adapts t
 - Feature Highlights
 - Testimonials
 - Footer
-
-## Author
-Your Name
-
-## GitHub Repository
-(Add your GitHub repository link here)
